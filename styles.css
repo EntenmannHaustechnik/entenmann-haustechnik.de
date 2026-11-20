@@ -780,7 +780,7 @@ small,.k-fuss,.zahl span,.bt-name span,.eb-bild p,figcaption span,.st-meta,.fuss
 
 /* Wer dahintersteht: drei Punkte */
 .bt-punkte{list-style:none;margin:32px 0;padding:0;display:grid;gap:12px}
-.bt-punkte li{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;background:#fff;border-radius:var(--r-klein);padding:16px 20px;transition:transform var(--schnell),box-shadow var(--schnell)}
+.bt-punkte li{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;background:#fff;border-radius:var(--r);padding:16px 20px;transition:transform var(--schnell),box-shadow var(--schnell)}
 .bt-punkte li:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(20,24,26,.08)}
 .bp-ico{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(120,184,74,.14);color:var(--gruen-dunkel)}
 .bt-punkte b{display:block;font:700 17px/1.25 var(--display);margin:2px 0 4px}
@@ -811,12 +811,12 @@ small,.k-fuss,.zahl span,.bt-name span,.eb-bild p,figcaption span,.st-meta,.fuss
 .kc-form fieldset label:active span{transform:scale(.97)}
 .kc-form input[type=radio]:checked+span{background:var(--orange);color:var(--tinte)}
 .kc-form input[type=radio]:focus-visible+span{outline:2px solid #fff}
-.kc-kontakt{display:grid;gap:16px;opacity:.35;pointer-events:none;transition:opacity .5s var(--kurve)}
+.kc-kontakt{display:grid;gap:16px;opacity:.35;pointer-events:none;transition:opacity .4s var(--kurve)}
 .kc-form.bereit .kc-kontakt{opacity:1;pointer-events:auto}
 .kc-form .kc-kontakt label{color:#fff}
 .kc-form .kc-kontakt input,.kc-form .kc-kontakt textarea{background:rgba(255,255,255,.06);border-color:var(--linie-hell);color:#fff}
 .kc-form .f-check span,.kc-form .f-check a{color:var(--text-hell)}
-.f-opt{font-weight:400;color:var(--text-hell)}
+.f-opt{font-weight:400;color:var(--text-hell);letter-spacing:.01em}
 .kc-hinweis{display:flex;gap:10px;align-items:center;background:rgba(242,148,0,.14);border-radius:var(--r-klein);padding:12px 16px;font-size:15px}
 .kc-hinweis a{color:var(--orange-glut);font-weight:700}
 .kc-form .knopf{justify-self:start}
