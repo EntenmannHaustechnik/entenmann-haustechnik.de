@@ -49,7 +49,7 @@
 
   /* ---------- Videos: Hero und Statement, erst nach dem Laden ---------- */
   document.querySelectorAll('video[data-slot]').forEach(v => {
-    if (reduziert || (istMobil() && v.classList.contains('hero-video'))) return;
+    if (reduziert) return;
     const slot = v.dataset.slot;
     const datei = `assets/video/${slot}${istMobil() ? '-m' : ''}.mp4`;
     v.addEventListener('playing', () => v.classList.add('laeuft'), { once: true });

@@ -104,7 +104,12 @@ html.ohne-intro .intro{display:none}
 .hero-medium{position:absolute;inset:0}
 /* Hero = Shooting-Foto (Runde 5): langsamer Ken-Burns 1.0 → 1.08 über 20 s, Ursprung auf Höhe der Gesichter, damit sie stehen bleiben */
 .hero-medium picture{display:contents}
-.hero-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--hero-pos,50% 0%);transform-origin:var(--hero-ursprung,50% 22%);will-change:transform;animation:hero-zoom 20s ease-in-out infinite alternate}
+.hero-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--hero-pos,50% 50%);transform-origin:var(--hero-ursprung,50% 22%);will-change:transform}
+/* Film über dem Standbild (20.11.2026): blendet ein, sobald er läuft; das Standbild ist sein erstes Bild */
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--hero-pos,50% 50%);opacity:0;transition:opacity .6s ease}
+.hero-video.laeuft{opacity:1}
+.hero.kurz{height:56svh;min-height:420px}
+.hero.kurz .hero-in{grid-template-columns:1fr}
 @keyframes hero-zoom{from{transform:scale(1)}to{transform:scale(1.08)}}
 .hero-medium::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,10,.35) 0%,rgba(8,12,10,.1) 40%,rgba(8,12,10,.86) 100%),linear-gradient(90deg,rgba(8,12,10,.55),rgba(8,12,10,0) 60%)}
 .hero-in{position:relative;min-width:0;max-width:100%;padding:0 0 clamp(44px,6vh,80px);width:min(100% - 2*var(--rand),var(--wrap));margin-inline:auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:end;gap:40px}
@@ -551,6 +556,7 @@ html.ohne-intro .hero .kicker,html.ohne-intro .hero-satz,html.ohne-intro .hero .
 .zeit.notfall{background:var(--orange);color:var(--tinte)}
 .recht{padding:calc(var(--kopf) + 64px) 0 var(--sekt)}
 .recht-in{max-width:46em}
+.hero.kurz + .recht{padding-top:clamp(48px,6vw,80px)}
 .recht h1{font-size:clamp(36px,5vw,64px);margin-bottom:28px}
 .recht h2{font-size:clamp(22px,2vw,30px);margin:40px 0 12px}
 .recht p{margin:0 0 12px;color:var(--text)}
@@ -597,7 +603,9 @@ html.ohne-intro .hero .kicker,html.ohne-intro .hero-satz,html.ohne-intro .hero .
   .d-ico{background:rgba(255,255,255,.1);color:var(--gruen-hell)}
   .drop-alle{color:var(--gruen-hell)}
   .hero{min-height:0}
-  .hero-poster{object-position:50% 0%;transform-origin:50% 28%}
+  .hero-poster,.hero-video{object-position:50% 50%}
+  .hero-medium::after{background:linear-gradient(180deg,rgba(8,12,10,.4) 0%,rgba(8,12,10,.22) 16%,rgba(8,12,10,.62) 36%,rgba(8,12,10,.9) 100%)}
+  .hero.kurz{min-height:360px}
   .hero h1{font-size:clamp(30px,8.4vw,44px);max-width:100%}
   .kopf.fest{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(15,19,17,.97)}
   .hero-seite{max-width:100%}
@@ -839,3 +847,7 @@ small,.k-fuss,.zahl span,.bt-name span,.eb-bild p,figcaption span,.st-meta,.fuss
 .marke-fuss{background:none;padding:0}
 .marke-fuss .l-grau{fill:#fff}
 .marke-fuss svg{height:64px}
+.anzeige{transition:none}
+.anzeige .a-fuell{transition:--zf .9s var(--kurve)}
+.bt-punkte li{display:block;position:relative;padding:16px 20px 16px 80px;min-height:76px}
+.bt-punkte li>.bp-ico{position:absolute;left:20px;top:16px}

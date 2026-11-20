@@ -16,6 +16,8 @@
 <meta name="theme-color" content="#0F1311">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" as="image" href="assets/img/betrieb/hero-h-recht-hoch.webp" type="image/webp" media="(max-width: 860px)" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="assets/img/betrieb/hero-h-recht-960.webp 960w, assets/img/betrieb/hero-h-recht-1400.webp 1400w, assets/img/betrieb/hero-h-recht-1920.webp 1920w" imagesizes="100vw" type="image/webp" media="(min-width: 861px)" fetchpriority="high">
 <link rel="preload" href="assets/fonts/jakarta-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/figtree-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face {
@@ -113,7 +115,7 @@
   src: url(assets/fonts/figtree-600-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }</style>
-<link rel="stylesheet" href="styles.css?v=8b8a66b7">
+<link rel="stylesheet" href="styles.css?v=bb7b0f86">
 
 </head>
 <body class="" data-seite="404">
@@ -438,7 +440,10 @@ l5 -1010 106 -3 c80 -2 109 1 117 11 8 10 13 198 15 653 4 759 7 778 122 954
 <a class="knopf nav-knopf mit-pfeil" href="kontakt">Beratung anfragen<span class="k-pfeil"><svg class="ico " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
 </nav>
 <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menü öffnen"><svg class="ico b-auf" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ico b-zu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-</div></header><section class="recht creme" id="inhalt"><div class="wrap recht-in"><p class="kicker">Fehler 404</p><h1>Diese Seite gibt es nicht.</h1><p>Vielleicht hat sich die Adresse geändert. Von der Startseite aus finden Sie alles wieder.</p><p><a class="knopf" href="./">Zur Startseite</a></p></div></section><footer class="fuss"><div class="wrap fuss-in">
+</div></header><section class="hero kurz" id="inhalt" data-hero-slot="h-recht">
+<div class="hero-medium"><picture><source media="(max-width: 860px)" srcset="assets/img/betrieb/hero-h-recht-hoch.webp" type="image/webp"><img class="hero-poster" srcset="assets/img/betrieb/hero-h-recht-960.webp 960w, assets/img/betrieb/hero-h-recht-1400.webp 1400w, assets/img/betrieb/hero-h-recht-1920.webp 1920w" sizes="100vw" src="assets/img/betrieb/hero-h-recht-1920.webp" width="1920" height="1080" alt="" fetchpriority="high" decoding="async"></picture><video class="hero-video" data-slot="h-recht" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+<div class="hero-in"><div><p class="kicker">Fehler 404</p><h1>Diese Seite gibt es&nbsp;nicht.</h1></div></div>
+</section><section class="recht creme"><div class="wrap recht-in"><p>Vielleicht hat sich die Adresse geändert. Von der Startseite aus finden Sie alles wieder.</p><p><a class="knopf" href="./">Zur Startseite</a></p></div></section><footer class="fuss"><div class="wrap fuss-in">
 <div class="f-marke"><a class="marke-fuss" href="./" aria-label="Entenmann Haustechnik – zur Startseite"><svg viewBox="0 0 3152 1264" width="139" height="56" role="img" aria-label="Entenmann Haustechnik Logo"><g class="l-gruen" fill="#78B84A" transform="translate(0.000000,1264.000000) scale(0.100000,-0.100000)"><path d="M4900 12574 c-30 -2 -131 -8 -225 -14 -93 -6 -217 -17 -275 -26 -208
 -31 -356 -57 -428 -75 -40 -11 -83 -19 -97 -19 -13 0 -48 -9 -77 -19 -29 -11
 -71 -23 -93 -27 -22 -4 -52 -13 -67 -20 -15 -8 -37 -14 -48 -14 -12 0 -36 -6
@@ -775,7 +780,7 @@ l5 -1010 106 -3 c80 -2 109 1 117 11 8 10 13 198 15 653 4 759 7 778 122 954
 136 215 7 14 22 39 33 55 11 17 27 44 36 60 8 17 35 66 60 110 43 78 65 123
 146 295 243 514 344 980 285 1302 -17 88 -65 206 -98 239 -26 26 -74 23 -129
 -7z"/></g></svg></div>
-<script src="main.js?v=7b9d8344" defer></script>
+<script src="main.js?v=e4245360" defer></script>
 <script>(function(){if(!/(^|\.)entenmann-haustechnik\.de$/.test(location.hostname))return;try{var d=new Date(),j=JSON.stringify({t:'v',s:'entenmann-haustechnik.de',p:location.pathname,g:(d.getMonth()+1)+'/'+d.getDate(),id:Math.random().toString(36).slice(2,10),r:document.referrer||''}),u='https://seiten-zaehler.handwerksmanufaktur.workers.dev/z';if(!(navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([j],{type:'text/plain'}))))fetch(u,{method:'POST',body:j,mode:'no-cors',keepalive:true})}catch(e){}})();</script>
 </body>
 </html>
