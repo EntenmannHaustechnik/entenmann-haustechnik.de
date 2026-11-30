@@ -392,7 +392,9 @@ html.ohne-intro .hero .kicker,html.ohne-intro .hero-satz,html.ohne-intro .hero .
 .f-spalte a,.f-spalte span{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--text-hell);transition:color var(--schnell)}
 .f-spalte a:hover{color:#fff}
 .fuss-unten{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:24px;font-size:14px;color:var(--text-hell)}
+.fuss-unten{align-items:center}
 .fuss-unten a{display:inline-block;padding:12px 0;margin:-12px 0}
+.fuss-unten .erstellt-von{display:inline-flex;padding:0;margin:0;--ev-text:#fff;--ev-rand:rgba(255,255,255,.3);--ev-grund:var(--dunkel)}
 .schwebend{position:fixed;right:22px;bottom:22px;z-index:40;width:60px;height:60px;border-radius:50%;background:var(--orange);color:var(--tinte);display:grid;place-items:center;box-shadow:0 14px 40px rgba(0,0,0,.35);transition:transform var(--schnell)}
 .schwebend:hover{transform:translateY(-3px)}
 .schwebend span{position:absolute;left:-9999px}
