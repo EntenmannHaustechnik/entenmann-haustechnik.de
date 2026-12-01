@@ -5,7 +5,7 @@
 :root{
   --dunkel:#0F1311;--dunkel2:#161C18;--dunkel3:#1E2621;--creme:#F4F2EC;--creme2:#EAE6DC;--weiss:#fff;
   --tinte:#14181A;--text:#2A2F2C;--text-hell:rgba(255,255,255,.78);--grau:#575759;--linie:rgba(20,24,26,.12);--linie-hell:rgba(255,255,255,.14);
-  --gruen:#78B84A;--gruen-dunkel:#3C6B1C;--gruen-hell:#A6D982;--orange:#F29400;--orange-dunkel:#9A5800;--orange-glut:#FFB13B;
+  --gruen:#78B84A;--gruen-dunkel:#3C6B1C;--gruen-hell:#A6D982;--orange:#F29400;--orange-glut:#F29400;
   --r:28px;--r-klein:14px;--pille:999px;--wrap:1320px;--rand:clamp(20px,4.2vw,64px);--kopf:84px;--sekt:160px;
   --display:'Plus Jakarta Sans',system-ui,sans-serif;--schrift:'Figtree',system-ui,sans-serif;
   --kurve:cubic-bezier(.2,.8,.2,1);--schnell:.35s var(--kurve);--ruhig:.9s var(--kurve);
@@ -30,7 +30,8 @@ section{position:relative}
 .dunkel2{background:var(--dunkel2);color:#fff}
 .creme{background:var(--creme);color:var(--tinte)}
 .creme2{background:var(--creme2);color:var(--tinte)}
-.kicker{display:inline-flex;align-items:center;gap:10px;font:700 13px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--orange-dunkel);margin:0 0 20px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font:700 13px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--tinte);margin:0 0 20px}
+.kicker .ico{color:var(--orange)}
 .dunkel .kicker,.dunkel2 .kicker,.hero .kicker{color:var(--orange-glut)}
 .kicker .ico{width:16px;height:16px}
 .satz{font-size:clamp(17px,1.35vw,21px);line-height:1.55;max-width:38em;color:inherit;opacity:.86}
@@ -39,7 +40,7 @@ section{position:relative}
 .knopf:hover{background:#2F561400;background:#2E5414;transform:translateY(-2px)}
 .knopf.gross{padding:20px 32px;font-size:17px}
 .knopf.klein{padding:12px 16px;font-size:14px;letter-spacing:.01em;min-height:44px}
-.knopf.orange{background:var(--orange-dunkel)}.knopf.orange:hover{background:#7E4800}
+.knopf.orange{background:var(--orange);color:var(--tinte)}.knopf.orange:hover{background:var(--tinte);color:#fff}
 .knopf.hell{background:#fff;color:var(--tinte)}.knopf.hell:hover{background:var(--creme2)}
 .knopf.umriss{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 .knopf.umriss:hover{background:rgba(127,127,127,.1)}
@@ -60,7 +61,7 @@ a:active{opacity:.85}
 .nav>a:hover,.nav-leistungen:hover,.nav>a[aria-current=page],.nav-leistungen[aria-current=page]{background:rgba(255,255,255,.12)}
 .nav>a[aria-current=page]:hover,.nav-leistungen[aria-current=page]:hover{background:rgba(255,255,255,.22)}
 .nav>a.knopf{background:var(--orange);color:var(--tinte);margin-left:10px}
-.nav>a.knopf:hover{background:var(--orange-glut)}
+.nav>a.knopf:hover{background:#fff}
 .nav>a.nav-tel{display:none}
 .hat-menu{position:relative}
 .drop{position:absolute;top:calc(100% + 12px);left:0;min-width:400px;background:#fff;color:var(--tinte);border-radius:var(--r);padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.35);display:grid;gap:4px;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity var(--schnell),transform var(--schnell),visibility 0s .35s}
@@ -70,7 +71,7 @@ a:active{opacity:.85}
 .drop b{display:block;font:700 15px/1.2 var(--display)}
 .drop small{display:block;font-size:13px;color:var(--grau);margin-top:3px;line-height:1.35}
 .d-ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--creme2);color:var(--gruen-dunkel)}
-.d-ico.orange{color:var(--orange-dunkel)}
+.d-ico.orange{color:var(--orange)}
 .drop-alle{font:700 14px/1 var(--display);color:var(--gruen-dunkel);min-height:44px;letter-spacing:.01em}
 .chev{transition:transform var(--schnell)}.hat-menu.offen .chev{transform:rotate(180deg)}
 .burger{display:none;background:none;border:0;color:#fff;width:48px;height:48px;border-radius:var(--pille);cursor:pointer;place-items:center}
@@ -166,7 +167,7 @@ html.ohne-intro .hero .kicker,html.ohne-intro .hero-satz,html.ohne-intro .hero .
 .weg-zaehler small{font-size:.4em;color:var(--text-hell);letter-spacing:0;margin-left:6px}
 .weg-spur{position:relative;height:min(52vh,580px);margin-bottom:56px}
 .weg-rohr{position:absolute;left:var(--rand);right:var(--rand);bottom:-34px;top:auto;height:4px;background:rgba(255,255,255,.12);border-radius:2px}
-.weg-rohr i{position:absolute;inset:0;transform:scaleX(var(--p,0));transform-origin:left;background:linear-gradient(90deg,var(--orange-dunkel),var(--orange),var(--orange-glut));border-radius:3px;box-shadow:0 0 24px rgba(242,148,0,.6)}
+.weg-rohr i{position:absolute;inset:0;transform:scaleX(var(--p,0));transform-origin:left;background:var(--orange);border-radius:3px;box-shadow:0 0 24px rgba(242,148,0,.6)}
 .weg-strecke{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr);width:min(100% - 2*var(--rand),var(--wrap));margin:0 auto}
 .station-weg{grid-area:1/1;width:100%;height:100%;min-height:0;display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,4vw,64px);align-items:stretch;opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .4s var(--kurve),transform .4s var(--kurve),visibility 0s linear .4s}
 .station-weg.an{opacity:1;visibility:visible;transform:none;transition:opacity .4s var(--kurve),transform .4s var(--kurve),visibility 0s}
@@ -184,7 +185,7 @@ html.ohne-intro .hero .kicker,html.ohne-intro .hero-satz,html.ohne-intro .hero .
 .sw-knoten{display:none;position:absolute;top:50%;left:0;width:18px;height:18px;border-radius:50%;background:var(--dunkel);border:3px solid rgba(255,255,255,.25);transform:translate(-50%,-50%);transition:border-color .4s,box-shadow .4s}
 .station-weg.an .sw-knoten{border-color:var(--orange);box-shadow:0 0 0 6px rgba(242,148,0,.25)}
 .weg-funke{position:absolute;top:auto;bottom:-43px;left:var(--rand);width:22px;height:22px;transform:translate(-50%,-50%);z-index:2;border-radius:50%;background:var(--orange-glut);box-shadow:0 0 0 6px rgba(242,148,0,.35),0 0 30px 6px rgba(242,148,0,.75)}
-.weg-funke::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid rgba(255,177,59,.6);animation:glut 5s ease-out infinite}
+.weg-funke::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid rgba(242,148,0,.6);animation:glut 5s ease-out infinite}
 .weg-funke svg{display:none}
 /* Bühne antwortet auf den Zeiger: die Glut wird heller, die aktive Station hebt sich (Apple-Regel Hover, 09.11.2026) */
 .weg:hover{--zeig:1}
@@ -222,12 +223,12 @@ html.ohne-intro .hero .kicker,html.ohne-intro .hero-satz,html.ohne-intro .hero .
 .h-mass text{font:600 13px var(--schrift);fill:var(--grau)}
 .raum{fill:var(--creme2);stroke:var(--linie);opacity:0;transition:opacity .5s var(--kurve),fill .6s}
 .re-szene.an .raum{opacity:1;transition-delay:calc(.2s + var(--n)*.18s)}
-.re-szene.warm .raum{fill:#FFE8C2}
+.re-szene.warm .raum{fill:rgba(242,148,0,.22)}
 .h-raeume text{font:700 13px var(--display);fill:var(--grau)}
 .h-waerme rect{opacity:0;transform:translateY(100%);transform-origin:bottom;transition:transform 1.4s var(--kurve),opacity .6s}
 .re-szene.warm .h-waerme rect{opacity:1;transform:none}
 .h-heizkoerper rect{fill:#fff;stroke:var(--grau);stroke-width:1.5;transition:fill .5s,stroke .5s}
-.re-szene.warm .h-heizkoerper rect{fill:var(--orange);stroke:var(--orange-dunkel);transition-delay:calc(.3s + var(--n)*.12s)}
+.re-szene.warm .h-heizkoerper rect{fill:var(--orange);stroke:var(--orange);transition-delay:calc(.3s + var(--n)*.12s)}
 .geraet{fill:#fff;stroke:var(--tinte);stroke-width:2}
 .flamme{fill:var(--orange);transform-origin:50% 100%;transform:scale(0);transition:transform .5s var(--kurve)}
 .re-szene.warm .flamme{transform:scale(1)}
@@ -249,7 +250,7 @@ html.ohne-intro .hero .kicker,html.ohne-intro .hero-satz,html.ohne-intro .hero .
 .dunkel .a-unter,.dunkel2 .a-unter,.hero .a-unter{color:var(--text-hell)}
 .a-fuell{transition:stroke-dashoffset 1.3s var(--kurve),stroke .4s}
 .anzeige.zu .a-fuell{stroke:var(--orange)}
-.anzeige.zu .a-wert{color:var(--orange-dunkel)}
+.anzeige.zu .a-wert{color:var(--tinte)}
 .hero .anzeige.zu .a-wert,.dunkel .anzeige.zu .a-wert{color:var(--orange-glut)}
 .anzeige.passt .a-wert{color:var(--gruen-dunkel)}
 .hero .anzeige.passt .a-wert,.dunkel .anzeige.passt .a-wert{color:var(--gruen-hell)}
@@ -403,9 +404,9 @@ html.ohne-intro .hero .kicker,html.ohne-intro .hero-satz,html.ohne-intro .hero .
 .leitung::after{content:"";position:absolute;left:50%;bottom:-14px;width:28px;height:28px;border-radius:50%;transform:translateX(-50%);border:4px solid rgba(127,127,127,.35);transition:border-color .4s,box-shadow .4s}
 .leitung.zu::after{border-color:var(--orange);box-shadow:0 0 18px rgba(242,148,0,.6)}
 .leitung::before{content:"";position:absolute;inset:0;background:rgba(127,127,127,.18);border-radius:2px}
-.leitung .l-fuell{position:absolute;left:0;top:0;width:100%;height:var(--h,0px);background:linear-gradient(var(--orange-dunkel),var(--orange));border-radius:2px;box-shadow:0 0 10px rgba(242,148,0,.5)}
+.leitung .l-fuell{position:absolute;left:0;top:0;width:100%;height:var(--h,0px);background:var(--orange);border-radius:2px;box-shadow:0 0 10px rgba(242,148,0,.5)}
 .leitung-funke{position:fixed;left:calc(var(--rand)/2 - 9px);top:calc(50vh - 9px);width:18px;height:18px;border-radius:50%;background:var(--orange-glut);box-shadow:0 0 0 5px rgba(242,148,0,.3),0 0 24px 4px rgba(242,148,0,.7);z-index:31;pointer-events:none;opacity:0;transition:opacity .4s}
-.leitung-funke::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid rgba(255,177,59,.55);animation:glut 5s ease-out infinite}
+.leitung-funke::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid rgba(242,148,0,.55);animation:glut 5s ease-out infinite}
 .leitung-funke.an{opacity:1}
 .leitung-funke svg{display:none}
 .l-knoten{position:absolute;left:50%;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-50%);background:var(--creme);border:3px solid rgba(127,127,127,.35);transition:border-color .4s,background .4s}
@@ -436,7 +437,7 @@ html.ohne-intro .hero .kicker,html.ohne-intro .hero-satz,html.ohne-intro .hero .
 .karte:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(20,24,26,.1)}
 .dunkel .karte,.dunkel2 .karte{background:var(--dunkel3);color:#fff}
 .dunkel .karte:hover{box-shadow:0 24px 50px rgba(0,0,0,.4)}
-.karte .k-ico{background:var(--creme);color:var(--orange-dunkel)}
+.karte .k-ico{background:var(--creme);color:var(--orange)}
 .dunkel .karte .k-ico{background:rgba(255,255,255,.08);color:var(--orange-glut)}
 .karte p{color:var(--grau);font-size:16px;line-height:1.5}
 .dunkel .karte p{color:var(--text-hell)}
@@ -711,7 +712,7 @@ small,.k-fuss,.zahl span,.bt-name span,.eb-bild p,figcaption span,.st-meta,.fuss
 .anzeige.zu .a-text,.anzeige.passt .a-text,.anzeige.gross .a-text{padding:0}
 .a-wert{font-size:calc(var(--groesse)*.13)}
 .anzeige.zu .a-wert,.anzeige.passt .a-wert,.anzeige.gross .a-wert{font-size:calc(var(--groesse)*.11)}
-.anzeige.gross .a-wert{color:var(--orange-dunkel)}
+.anzeige.gross .a-wert{color:var(--tinte)}
 .hero .anzeige.gross .a-wert,.dunkel .anzeige.gross .a-wert,.dunkel2 .anzeige.gross .a-wert{color:var(--orange-glut)}
 .a-unter{font-size:max(13px,calc(var(--groesse)*.07))}
 .hero .anzeige,.dunkel .anzeige,.dunkel2 .anzeige{color:#fff}
@@ -747,8 +748,8 @@ small,.k-fuss,.zahl span,.bt-name span,.eb-bild p,figcaption span,.st-meta,.fuss
 
 /* Notdienst: helle Karte, das Logo in seinen Farben */
 .notdienst-in{background:#fff;color:var(--tinte);border-left:8px solid var(--orange)}
-.notdienst .kicker{color:var(--orange-dunkel)}
-.notdienst .knopf{background:var(--orange);color:var(--tinte)}.notdienst .knopf:hover{background:var(--orange-glut)}
+.notdienst .kicker{color:var(--tinte)}
+.notdienst .knopf{background:var(--orange);color:var(--tinte)}.notdienst .knopf:hover{background:var(--tinte);color:#fff}
 .n-uhr .anzeige{--groesse:clamp(180px,17vw,240px);color:var(--tinte)}
 .n-uhr .a-wert{font-size:calc(var(--groesse)*.15)}
 
@@ -853,3 +854,9 @@ small,.k-fuss,.zahl span,.bt-name span,.eb-bild p,figcaption span,.st-meta,.fuss
 .anzeige .a-fuell{transition:--zf .9s var(--kurve)}
 .bt-punkte li{display:block;position:relative;padding:16px 20px 16px 80px;min-height:76px}
 .bt-punkte li>.bp-ico{position:absolute;left:20px;top:16px}
+
+/* Runde 8 (02.12.2026, Änderungsliste Veronika) */
+.zahl b{font-size:clamp(34px,3.1vw,46px)}
+.zahl b em{font-size:.5em;margin-left:6px}
+.tb-bild.gross{aspect-ratio:16/9}
+.gebiet,#ladengeschaeft{scroll-margin-top:var(--kopf)}

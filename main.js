@@ -26,7 +26,6 @@
 
   /* ---------- Kopf ---------- */
   const kopf = document.getElementById('kopf'), nav = document.getElementById('nav'), burger = document.getElementById('burger');
-  const leistungenKnopf = document.querySelector('.nav-leistungen'), hatMenu = document.querySelector('.hat-menu');
   const kopfStand = () => kopf.classList.toggle('fest', scrollY > 40);
   addEventListener('scroll', kopfStand, { passive: true }); kopfStand();
   if (burger) burger.addEventListener('click', () => {
@@ -36,15 +35,16 @@
     document.body.style.overflow = offen ? 'hidden' : '';
     if (offen) kopf.classList.add('fest');
   });
-  if (leistungenKnopf) {
-    leistungenKnopf.addEventListener('click', (e) => {
-      e.preventDefault();
-      const offen = hatMenu.classList.toggle('offen');
-      leistungenKnopf.setAttribute('aria-expanded', String(offen));
-    });
-    document.addEventListener('click', (e) => { if (!e.target.closest('.hat-menu')) { hatMenu.classList.remove('offen'); leistungenKnopf.setAttribute('aria-expanded', 'false'); } });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { hatMenu.classList.remove('offen'); leistungenKnopf.setAttribute('aria-expanded', 'false'); } });
-  }
+  const menues = [...document.querySelectorAll('.hat-menu')];
+  const menueZu = (ausser) => menues.forEach(m => { if (m === ausser) return; m.classList.remove('offen'); m.querySelector('.nav-leistungen').setAttribute('aria-expanded', 'false'); });
+  menues.forEach(m => m.querySelector('.nav-leistungen').addEventListener('click', (e) => {
+    e.preventDefault(); menueZu(m);
+    e.currentTarget.setAttribute('aria-expanded', String(m.classList.toggle('offen')));
+  }));
+  document.addEventListener('click', (e) => { if (!e.target.closest('.hat-menu')) menueZu(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menueZu(); });
+  // Sprungziel auf derselben Seite (Einsatzgebiet, Ladengeschäft): Menü schließen
+  nav.querySelectorAll('a[href*="#"]').forEach(a => a.addEventListener('click', () => { menueZu(); if (nav.classList.contains('offen')) burger.click(); }));
   document.querySelectorAll('[data-leistungen]').forEach(a => { if (document.body.dataset.seite !== 'index') a.href = './#leistungen'; });
 
   /* ---------- Videos: Hero und Statement, erst nach dem Laden ---------- */
@@ -270,7 +270,7 @@
     const fig = a.closest('figure');
     const lk = document.createElement('div');
     lk.className = 'lichtkasten'; lk.setAttribute('role', 'dialog'); lk.setAttribute('aria-label', 'Bild vergrößert');
-    lk.innerHTML = `<button type="button" class="lk-zu" aria-label="Schließen">✕</button><img src="${a.href}" alt="${a.querySelector('img').alt}"><p class="lk-text">${fig.querySelector('figcaption b').textContent} · ${fig.querySelector('figcaption span').textContent}</p>`;
+    lk.innerHTML = `<button type="button" class="lk-zu" aria-label="Schließen">✕</button><img src="${a.href}" alt="${a.querySelector('img').alt}"><p class="lk-text">${fig.querySelector('figcaption b').textContent}</p>`;
     const zu = () => { lk.remove(); document.removeEventListener('keydown', esc); };
     const esc = (ev) => { if (ev.key === 'Escape') zu(); };
     lk.addEventListener('click', ev => { if (ev.target === lk || ev.target.closest('.lk-zu')) zu(); });
@@ -282,7 +282,7 @@
   document.querySelectorAll('[data-kurzcheck]').forEach(form => {
     const box = form.closest('.kurzcheck'), dial = box.querySelector('.anzeige'), wert = dial.querySelector('.a-wert');
     const titel = box.querySelector('[data-kc-titel]'), text = box.querySelector('[data-kc-text]'), stoer = form.querySelector('[data-kc-stoerung]');
-    const n = form.querySelectorAll('fieldset').length, bewertet = form.hasAttribute('data-bewertet');
+    const n = form.querySelectorAll('fieldset').length;
     form.addEventListener('change', (e) => {
       if (e.target.type !== 'radio') return;
       const w = [...form.querySelectorAll('input[type=radio]:checked')];
@@ -290,13 +290,8 @@
       if (stoer) stoer.hidden = !w.some(x => x.value === 'Störung');
       if (w.length < n) { zustand(dial, null); wert.textContent = w.length + ' / ' + n; return; }
       form.classList.add('bereit');
-      const s = w.reduce((a, x) => a + parseInt(x.dataset.p, 10), 0);
-      if (!bewertet || s >= 5) { zustand(dial, 'passt'); wert.textContent = bewertet ? 'gut' : 'passt'; }
-      else { zustand(dial, 'zu'); dial.style.setProperty('--ziel', s >= 3 ? '.75' : '.45'); wert.textContent = s >= 3 ? 'prüfen' : 'offen'; }
-      if (!bewertet) { titel.textContent = 'Danke, das reicht für den Anfang.'; text.textContent = 'Jetzt noch Name und Nummer, dann melden wir uns mit einem Terminvorschlag.'; }
-      else if (s >= 5) { titel.textContent = 'Gute Voraussetzungen.'; text.textContent = 'Dämmung, Heizflächen und Aufstellort sprechen für eine Wärmepumpe. Die Heizlast rechnen wir vor Ort nach.'; }
-      else if (s >= 3) { titel.textContent = 'Möglich, mit Prüfung.'; text.textContent = 'Eine Wärmepumpe kann passen, eventuell mit größeren Heizkörpern oder als Hybrid. Das klärt die Berechnung.'; }
-      else { titel.textContent = 'Erst rechnen, dann entscheiden.'; text.textContent = 'Oft ist dann eine Gas- oder Hybridlösung sinnvoller. Wir sagen Ihnen vor Ort ehrlich, was passt.'; }
+      zustand(dial, 'passt'); wert.textContent = 'passt';
+      titel.textContent = 'Danke, das reicht für den Anfang.'; text.textContent = 'Jetzt noch Name und Nummer, dann melden wir uns mit einem Terminvorschlag.';
       const erstes = form.querySelector('.kc-kontakt input[name=name]');
       if (erstes && !form.dataset.gesprungen) { form.dataset.gesprungen = '1'; erstes.focus({ preventScroll: true }); erstes.scrollIntoView({ behavior: reduziert ? 'auto' : 'smooth', block: 'center' }); }
     });
