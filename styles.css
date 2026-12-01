@@ -860,3 +860,8 @@ small,.k-fuss,.zahl span,.bt-name span,.eb-bild p,figcaption span,.st-meta,.fuss
 .zahl b em{font-size:.5em;margin-left:6px}
 .tb-bild.gross{aspect-ratio:16/9}
 .gebiet,#ladengeschaeft{scroll-margin-top:var(--kopf)}
+/* Nachprüfung live (02.12.2026): Absatz klebte an der Überschrift, Notdienst-Karte auf der Kante, Plakette/Dachzeile am Handy */
+.gb-text h2+p,.n-text h2+p{margin-top:16px}
+.notdienst.oben{padding-bottom:var(--sekt)}
+.hero .kicker{line-height:1.35}
+@media (max-width:480px){.hero-seite b{overflow-wrap:anywhere;hyphens:none;font-size:15px}}

@@ -51,8 +51,12 @@
   document.querySelectorAll('video[data-slot]').forEach(v => {
     if (reduziert) return;
     const slot = v.dataset.slot;
-    const datei = `assets/video/${slot}${istMobil() ? '-m' : ''}.mp4`;
+    // Langer Startfilm am Handy: AV1 bzw. HEVC, wo der Browser es flüssig kann; H.264 bleibt der Rückfall
+    const kann = (c) => v.canPlayType(`video/mp4; codecs="${c}"`) === 'probably';
+    const leicht = slot === 'h-start' && istMobil() ? (kann('av01.0.04M.08') ? '-av1' : kann('hvc1.1.6.L93.B0') ? '-hevc' : '') : '';
+    const datei = `assets/video/${slot}${istMobil() ? '-m' : ''}${leicht}.mp4`;
     v.addEventListener('playing', () => v.classList.add('laeuft'), { once: true });
+    if (leicht) v.addEventListener('error', () => { v.src = `assets/video/${slot}-m.mp4`; v.load(); v.play().catch(() => {}); }, { once: true });
     const start = () => { v.src = datei; v.load(); v.play().catch(() => {}); };
     const spaeter = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 1200));
     if (v.classList.contains('hero-video')) { if (document.readyState === 'complete') spaeter(); else addEventListener('load', spaeter, { once: true }); }
