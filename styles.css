@@ -865,3 +865,4 @@ small,.k-fuss,.zahl span,.bt-name span,.eb-bild p,figcaption span,.st-meta,.fuss
 .notdienst.oben{padding-bottom:var(--sekt)}
 .hero .kicker{line-height:1.35}
 @media (max-width:480px){.hero-seite b{overflow-wrap:anywhere;hyphens:none;font-size:15px}}
+@media (min-width:861px){.notdienst .n-uhr{align-self:stretch;display:grid;place-items:center}}
