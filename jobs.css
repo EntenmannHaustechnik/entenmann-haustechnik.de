@@ -1,0 +1,146 @@
+/* Entenmann Haustechnik — Jobs-Seite (05.12.2026). Nur diese Seite lädt die Datei; styles.css bleibt unberührt.
+   Signatur: das Logo als Tagesanzeige. Der Halbmond füllt sich mit dem Scrollen von „Morgens“ bis „Abends“,
+   an jeder Station läuft der Film aus dem Shooting dazu, am Ende rastet der Schnabel ein. */
+
+/* ---------- Hero: zwei Knöpfe, Film ohne Zoom ---------- */
+[data-seite=jobs] .hero-poster{transform:none;animation:none}
+[data-seite=jobs] .hero .knopf.umriss{box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+[data-seite=jobs] .hero .knopf.umriss:hover{background:#fff;color:var(--tinte);box-shadow:none}
+
+/* ---------- Vorteile: die Wärme steigt in der Karte auf ---------- */
+.jobs-vorteile .karte{position:relative;overflow:hidden;isolation:isolate}
+.jobs-vorteile .karte::before{content:"";position:absolute;inset:auto -20% -70% -20%;height:150%;background:radial-gradient(60% 60% at 50% 100%,rgba(242,148,0,.38) 0%,rgba(242,148,0,.14) 45%,transparent 70%);opacity:0;transform:translateY(30%);transition:opacity .45s var(--kurve),transform .5s var(--kurve);z-index:-1}
+.jobs-vorteile .karte:hover::before,.jobs-vorteile .karte:focus-within::before{opacity:1;transform:none}
+.jobs-vorteile .karte .k-ico{transition:background var(--schnell),color var(--schnell),transform var(--schnell)}
+.jobs-vorteile .karte:hover .k-ico{background:var(--orange);color:var(--tinte);transform:rotate(-8deg) scale(1.08)}
+.jobs-vorteile .karte p{color:#4A4D4E}
+
+/* ---------- Dein Tag: klebende Bühne, Film + Logo-Anzeige ---------- */
+.tag-bahn{height:340vh}
+.tag-buehne{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding-top:var(--kopf);overflow:hidden}
+.tag-buehne::before{content:"";position:absolute;inset:auto -10% -55% -10%;height:90%;background:radial-gradient(50% 60% at 30% 100%,rgba(242,148,0,.22),transparent 70%);pointer-events:none}
+.tag-in{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,5vw,80px);align-items:center}
+.tag-film{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:16/10;max-height:calc(100svh - var(--kopf) - 96px);width:100%;background:var(--dunkel3);box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.tag-clip{position:absolute;inset:0;margin:0;opacity:0;transform:scale(1.04);transition:opacity .4s var(--kurve),transform .4s var(--kurve)}
+.tag-clip.an{opacity:1;transform:none}
+.tag-clip img,.tag-clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tag-clip video{opacity:0;transition:opacity .4s ease}
+.tag-clip video.laeuft{opacity:1}
+.tag-film::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(8,12,10,.6));pointer-events:none}
+.tag-marke{position:absolute;left:20px;bottom:20px;z-index:2;display:inline-flex;align-items:center;gap:16px;background:rgba(15,19,17,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);border-radius:var(--r);padding:16px 24px 16px 20px;color:#fff}
+.tag-marke .anzeige{--groesse:96px;flex:none;color:#fff}
+.tag-marke .anzeige.tag-a{transition:--zf .25s ease-out}
+.tag-marke b{display:block;font:800 24px/1.1 var(--display);letter-spacing:-.02em}
+.tag-marke small{display:block;margin-top:6px;font:700 13px/1 var(--display);letter-spacing:.14em;color:var(--text-hell)}
+.tag-marke small i{font-style:normal;color:var(--orange)}
+.tag-seite h2{font-size:clamp(30px,3.4vw,52px);margin-bottom:32px}
+.tag-liste{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tag-liste button{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;text-align:left;padding:14px 28px 14px 14px;border:0;border-radius:var(--pille);background:transparent;color:rgba(255,255,255,.66);font:inherit;cursor:pointer;transition:background var(--schnell),color var(--schnell),transform var(--schnell)}
+.tag-liste button:hover,.tag-liste button:focus-visible{background:rgba(255,255,255,.07);color:#fff;transform:translateX(6px)}
+.tag-liste button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.tag-liste button:active{transform:scale(.98)}
+.tl-nr{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);font:800 14px/1 var(--display);letter-spacing:.01em;transition:background var(--schnell),color var(--schnell),transform var(--schnell)}
+.tl-text small{display:block;font:700 13px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;margin:4px 0 6px}
+.tl-text b{display:block;font:700 clamp(17px,1.35vw,20px)/1.3 var(--display);letter-spacing:-.01em}
+.tag-liste li.an button{background:rgba(255,255,255,.09);color:#fff}
+.tag-liste li.an .tl-nr{background:var(--orange);color:var(--tinte);transform:scale(1.08)}
+.tag-liste li.an .tl-text small{color:var(--orange)}
+.tag-liste li.war .tl-nr{background:var(--gruen);color:var(--tinte)}
+
+/* ---------- Team und Chef: zwei Karten mit Foto ---------- */
+.koepfe{padding:var(--sekt) 0}
+.koepfe-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:16px}
+.kp-karte{background:#fff;border-radius:var(--r);overflow:hidden;display:grid;grid-template-rows:auto 1fr;transition:transform var(--schnell),box-shadow var(--schnell)}
+.kp-karte:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(20,24,26,.12)}
+.kp-foto{height:clamp(280px,31vw,460px);overflow:hidden;background:var(--creme2)}
+.kp-foto img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--kurve)}
+.kp-karte:hover .kp-foto img{transform:scale(1.05)}
+.kp-text{padding:clamp(24px,3vw,40px)}
+.kp-text h2{font-size:clamp(28px,3vw,44px);margin-bottom:16px}
+.kp-text p+p{margin-top:12px}
+.kp-text p:not(.kicker){color:#3B3F40;max-width:34em}
+
+/* ---------- Stellen: eigenes Icon je Stelle ---------- */
+.stelle .st-kopf .k-ico{background:var(--creme);color:var(--orange);margin-bottom:20px;transition:background var(--schnell),color var(--schnell),transform var(--schnell)}
+.stelle:hover .st-kopf .k-ico{background:var(--orange);color:var(--tinte);transform:rotate(-8deg) scale(1.08)}
+.stelle .knopf .k-pfeil{background:var(--orange);color:var(--tinte)}
+.stellen.creme2 .stelle{background:#fff}
+
+/* ---------- Nach der Bewerbung: drei Schritte, die Leitung füllt sich ---------- */
+.nachher{padding:var(--sekt) 0}
+.nb-linie{position:relative;height:4px;border-radius:2px;background:rgba(20,24,26,.12);margin:0 0 28px}
+.nb-linie i{position:absolute;inset:0;border-radius:2px;background:var(--orange);transform-origin:0 50%;transform:scaleX(var(--p,0));box-shadow:0 0 10px rgba(242,148,0,.5)}
+.nb-in{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.nb-schritt{position:relative;background:#fff;border-radius:var(--r);padding:32px 28px;display:grid;gap:12px;align-content:start;transition:transform var(--schnell),box-shadow var(--schnell)}
+.nb-schritt:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(20,24,26,.1)}
+.nb-nr{position:absolute;right:24px;top:20px;font:800 clamp(48px,5vw,76px)/1 var(--display);letter-spacing:-.04em;color:var(--creme2);transition:color .4s var(--kurve)}
+.nb-schritt.an .nb-nr,.nb-schritt:hover .nb-nr{color:var(--orange)}
+.nb-schritt .k-ico{background:var(--creme);color:var(--gruen-dunkel);transition:background var(--schnell),color var(--schnell)}
+.nb-schritt.an .k-ico{background:var(--gruen-dunkel);color:#fff}
+.nb-schritt h3{max-width:11em}
+.nb-schritt p{color:#4A4D4E;font-size:16px;line-height:1.5}
+
+/* ---------- Bewerbung in 60 Sekunden (Bauform Kurz-Check) ---------- */
+.bewerben .bw-alt{margin-top:24px;color:#fff}
+.bewerben .bw-alt a{color:var(--gruen-hell)}
+.bewerben .bw-alt a:hover{color:#fff}
+.bewerben .kc-form fieldset label span{line-height:1.25}
+.bewerben .kc-form fieldset:last-of-type{border-bottom:0}
+.bewerben .f-hinweis{background:rgba(255,255,255,.08);color:#fff}
+html:not(.jobs-js) .bewerben .kc-kontakt{opacity:1;pointer-events:auto}
+
+/* ---------- Bewerben-Knopf, der am Handy mitläuft ---------- */
+.schwebend{transition:transform var(--schnell),opacity var(--schnell)}
+.schwebend.jobs-weg{opacity:0;pointer-events:none;transform:translateY(24px)}
+.jobs-cta{display:none}
+
+@media (max-width:1100px){
+  .tag-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+  .tag-film{aspect-ratio:1/1}
+}
+@media (max-width:860px){
+  .tag-bahn{height:300vh}
+  .tag-buehne{align-items:flex-start;padding-top:calc(var(--kopf) + 8px)}
+  .tag-in{grid-template-columns:1fr;gap:10px}
+  .tag-seite{display:contents}
+  .tag-seite .kicker{order:-2;margin-bottom:0}
+  .tag-seite h2{order:-1;font-size:clamp(24px,6.6vw,30px);margin-bottom:4px}
+  .tag-film{aspect-ratio:5/4;max-height:42svh}
+  .tag-marke{left:12px;bottom:12px;padding:10px 16px 10px 12px;gap:12px}
+  .tag-marke .anzeige{--groesse:64px}
+  .tag-marke b{font-size:18px}
+  .tag-liste{gap:4px}
+  .tag-liste button{padding:8px 20px 8px 8px;gap:12px;align-items:center;min-height:48px;border-radius:28px}
+  .tag-liste button:hover{transform:none}
+  .tl-nr{width:32px;height:32px;font-size:13px}
+  .tl-text small{margin:0}
+  .tl-text b{font-size:16px;display:none;margin-top:6px}
+  .tag-liste li.an .tl-text b{display:block}
+  .bewerben .kc-form fieldset label span{min-height:44px;display:inline-flex;align-items:center}
+  /* Galerie am Handy: eine Reihe zum Wischen statt neun Bilder untereinander */
+  [data-seite=jobs] .galerie .g-reihen{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin-inline:calc(-1*var(--rand));padding:0 var(--rand) 8px;scrollbar-width:none}
+  [data-seite=jobs] .galerie .g-reihen::-webkit-scrollbar{display:none}
+  [data-seite=jobs] .galerie .g-reihe{display:contents}
+  [data-seite=jobs] .galerie .g-bild{flex:0 0 80%;aspect-ratio:4/3;scroll-snap-align:center}
+  .koepfe-in{grid-template-columns:1fr}
+  .kp-foto{height:auto;aspect-ratio:4/3}
+  .nb-in{grid-template-columns:1fr}
+  .nb-linie{display:none}
+  .nb-schritt{padding:28px 24px}
+  .jobs-cta{display:inline-flex;position:fixed;left:16px;bottom:22px;z-index:39;min-height:60px;max-width:calc(100vw - 16px - 98px);padding:8px 8px 8px 24px;background:var(--gruen-dunkel);box-shadow:0 14px 40px rgba(0,0,0,.35);opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity var(--schnell),transform var(--schnell);font-size:15px}
+  .jobs-cta.an{opacity:1;transform:none;pointer-events:auto}
+  .jobs-cta .k-pfeil{background:var(--orange);color:var(--tinte)}
+}
+@media (max-width:860px) and (max-height:720px){
+  .tag-film{aspect-ratio:16/9;max-height:32svh}
+  .tag-seite h2{font-size:22px}
+}
+@media (prefers-reduced-transparency:reduce){.tag-marke{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(15,19,17,.92)}}
+@media (prefers-reduced-motion:reduce){
+  .tag-clip,.tag-clip video,.tag-liste button,.tl-nr,.kp-karte,.kp-foto img,.nb-schritt,.nb-nr,.jobs-vorteile .karte::before,.jobs-vorteile .karte .k-ico,.stelle .st-kopf .k-ico,.jobs-cta{transition:none}
+  .tag-clip{transform:none}
+  .tag-marke .anzeige.tag-a{transition:none}
+}
+.bewerben .kc-anzeige .a-unter{color:var(--grau)}
+.bewerben .kc-kontakt label>span:first-child{letter-spacing:.01em}
+[data-seite=jobs] .hero-marke .anzeige .a-wert{font-size:max(13px,calc(var(--groesse)*.14))}
