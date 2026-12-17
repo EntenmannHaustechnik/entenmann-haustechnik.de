@@ -3,6 +3,8 @@
    Dazu: Leitung der drei Schritte, Bewerbung in drei Klicks, Bewerben-Knopf am Handy. */
 (function () {
   'use strict';
+  const geladen = Date.now();
+  const fuerDienst = (d) => { const vn = d.get('vorname'), nn = d.get('nachname'); if (vn || nn) { d.set('name', [vn, nn].filter(Boolean).join(' ')); d.delete('vorname'); d.delete('nachname'); } if (d.has('email')) { d.set('mail', d.get('email')); d.delete('email'); } d.delete('datenschutz'); d.set('seite', location.pathname); d.set('ts', String(geladen)); return d; };
   document.documentElement.classList.add('jobs-js');
   const reduziert = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const istMobil = () => innerWidth < 861;
@@ -104,17 +106,11 @@
     }));
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const daten = new FormData(form);
+      const daten = fuerDienst(new FormData(form));
       hinweis.hidden = false;
-      if (form.action.includes('FORMSPREE-ID')) {
-        const zeilen = [...daten.entries()].filter(([k]) => k !== 'datenschutz').map(([k, v]) => `${k}: ${v}`).join('\n');
-        location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(form.dataset.betreff)}&body=${encodeURIComponent(zeilen)}`;
-        hinweis.textContent = 'Dein E-Mail-Programm öffnet sich mit der Bewerbung. Falls nicht: ' + form.dataset.mailto;
-        return;
-      }
       try {
-        const r = await fetch(form.action, { method: 'POST', body: daten, headers: { Accept: 'application/json' } });
-        if (!r.ok) throw new Error();
+        const r = await fetch(form.action, { method: 'POST', body: daten, redirect: 'manual' });
+        if (!r.ok && r.type !== 'opaqueredirect') throw new Error();
         hinweis.textContent = 'Danke, deine Bewerbung ist angekommen. Wir melden uns bei dir.'; form.reset(); stand(false);
       } catch { hinweis.textContent = 'Das hat nicht geklappt. Ruf uns an: 0881 – 600 935 0'; }
     });

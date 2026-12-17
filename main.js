@@ -3,6 +3,8 @@
    Eine Leitung läuft die Seite entlang, die Wärme reist mit dem Leser, jede Station rastet ein. */
 (function () {
   'use strict';
+  const geladen = Date.now();
+  const fuerDienst = (d) => { const vn = d.get('vorname'), nn = d.get('nachname'); if (vn || nn) { d.set('name', [vn, nn].filter(Boolean).join(' ')); d.delete('vorname'); d.delete('nachname'); } if (d.has('email')) { d.set('mail', d.get('email')); d.delete('email'); } d.delete('datenschutz'); d.set('seite', location.pathname); d.set('ts', String(geladen)); return d; };
   document.documentElement.classList.remove('ohne-js');
   const reduziert = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const istMobil = () => innerWidth < 861;
@@ -308,18 +310,12 @@
   document.querySelectorAll('[data-stelle]').forEach(a => a.addEventListener('click', () => { const sel = document.querySelector('[data-stellen-wahl]'); if (sel) sel.value = a.dataset.stelle; }));
   document.querySelectorAll('[data-formular]').forEach(f => f.addEventListener('submit', async (e) => {
     const hinweis = f.querySelector('[data-f-hinweis]');
-    const daten = new FormData(f);
+    const daten = fuerDienst(new FormData(f));
     e.preventDefault();
-    if (f.action.includes('FORMSPREE-ID')) {
-      const zeilen = [...daten.entries()].filter(([k]) => k !== 'datenschutz').map(([k, v]) => `${k}: ${v}`).join('\n');
-      location.href = `mailto:${f.dataset.mailto}?subject=${encodeURIComponent(f.dataset.betreff)}&body=${encodeURIComponent(zeilen)}`;
-      hinweis.hidden = false; hinweis.textContent = 'Ihr E-Mail-Programm öffnet sich mit der Nachricht. Falls nicht: info@entenmann-haustechnik.de';
-      return;
-    }
     try {
-      const r = await fetch(f.action, { method: 'POST', body: daten, headers: { Accept: 'application/json' } });
+      const r = await fetch(f.action, { method: 'POST', body: daten, redirect: 'manual' });
       hinweis.hidden = false;
-      if (r.ok) { hinweis.textContent = 'Danke, Ihre Nachricht ist angekommen. Wir melden uns in der Regel am nächsten Werktag.'; f.reset(); }
+      if (r.ok || r.type === 'opaqueredirect') { hinweis.textContent = 'Danke, Ihre Nachricht ist angekommen. Wir melden uns in der Regel am nächsten Werktag.'; f.reset(); }
       else throw new Error();
     } catch { hinweis.hidden = false; hinweis.textContent = 'Das hat nicht geklappt. Rufen Sie uns an: 0881 – 600 935 0'; }
   }));
