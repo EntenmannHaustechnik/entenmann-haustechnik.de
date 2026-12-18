@@ -721,7 +721,7 @@ small,.k-fuss,.zahl span,.bt-name span,.eb-bild p,figcaption span,.st-meta,.fuss
 .a-text{inset:0 26% 0 14%;padding:0;place-content:center}
 .anzeige.zu .a-text,.anzeige.passt .a-text,.anzeige.gross .a-text{padding:0}
 .a-wert{font-size:calc(var(--groesse)*.13)}
-.anzeige.zu .a-wert,.anzeige.passt .a-wert,.anzeige.gross .a-wert{font-size:calc(var(--groesse)*.11)}
+.anzeige.zu .a-wert,.anzeige.passt .a-wert,.anzeige.gross .a-wert{font-size:max(13px,calc(var(--groesse)*.11))}
 .anzeige.gross .a-wert{color:var(--tinte)}
 .hero .anzeige.gross .a-wert,.dunkel .anzeige.gross .a-wert,.dunkel2 .anzeige.gross .a-wert{color:var(--orange-glut)}
 .a-unter{font-size:max(13px,calc(var(--groesse)*.07))}
@@ -819,7 +819,7 @@ small,.k-fuss,.zahl span,.bt-name span,.eb-bild p,figcaption span,.st-meta,.fuss
 .kc-form fieldset:has(input:checked) .kc-nr{background:var(--orange);color:var(--tinte)}
 .kc-form fieldset label{display:inline-flex;margin:4px 6px 4px 0;font:inherit}
 .kc-form fieldset input[type=radio]{position:absolute;opacity:0;width:0;height:0}
-.kc-form fieldset label span{padding:12px 16px;border-radius:var(--pille);background:rgba(255,255,255,.08);font:600 15px/1 var(--schrift);cursor:pointer;transition:background var(--schnell),color var(--schnell),transform var(--schnell)}
+.kc-form fieldset label span{min-height:44px;display:inline-flex;align-items:center;padding:12px 16px;border-radius:var(--pille);background:rgba(255,255,255,.08);font:600 15px/1 var(--schrift);cursor:pointer;transition:background var(--schnell),color var(--schnell),transform var(--schnell)}
 .kc-form fieldset label:hover span{background:rgba(255,255,255,.16)}
 .kc-form fieldset label:active span{transform:scale(.97)}
 .kc-form input[type=radio]:checked+span{background:var(--orange);color:var(--tinte)}
