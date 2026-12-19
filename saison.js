@@ -56,7 +56,7 @@
   /* Hinweis-Pille (bleibt bis 10.01.) + Pop-up (einmal je Sitzung von selbst) */
   var pille = document.createElement('button');
   pille.type = 'button'; pille.className = 'sz-pille';
-  pille.innerHTML = sternKlein + '<span>Betriebsurlaub bis 10.&nbsp;Januar</span>';
+  pille.innerHTML = sternKlein + '<span>Betriebsurlaub 21.12. – 10.01.</span>';
   document.body.appendChild(pille);
 
   var hg = null, vorher = null;
@@ -86,8 +86,8 @@
         '<span class="sz-bogen" aria-hidden="true"></span>' +
         '<button type="button" class="sz-zu" aria-label="Hinweis schließen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
         '<p class="sz-kicker">' + sternKlein + 'Frohe Weihnachten</p>' +
-        '<h2 id="sz-titel">Wir sind im Betriebsurlaub.</h2>' +
-        '<p>Unser Büro ist bis einschließlich <b>Sonntag, 10.&nbsp;Januar</b> geschlossen. Ab <b>Montag, 11.&nbsp;Januar</b> sind wir wieder für Sie da.</p>' +
+        '<h2 id="sz-titel">' + (Date.now() < Date.UTC(2026, 11, 20, 23, 0, 0) ? 'Bald im Betriebsurlaub.' : 'Wir sind im Betriebsurlaub.') + '</h2>' +
+        '<p>Vom <b>21.&nbsp;Dezember bis 10.&nbsp;Januar</b> ist unser Betrieb geschlossen. Ab <b>Montag, 11.&nbsp;Januar</b> sind wir wieder für Sie da.</p>' +
         '<p>Ihre Anfrage können Sie uns trotzdem jederzeit über das Formular schicken. Wir melden uns nach dem Urlaub bei Ihnen.</p>' +
         '<p class="sz-gruss">Wir wünschen Ihnen frohe Weihnachten und einen guten Rutsch ins neue Jahr!</p>' +
         '<div class="sz-knoepfe"><button type="button" class="sz-k voll" data-sz-ok>Alles klar</button><a class="sz-k leer" href="' + kontakt + '">Anfrage schreiben</a></div>' +
